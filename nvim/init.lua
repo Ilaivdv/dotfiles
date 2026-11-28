@@ -39,6 +39,7 @@ require("keybinds")
 
 -- Colors
 vim.o.termguicolors = true
+vim.cmd("colorscheme catppuccin-nvim")
 
 -- For CODAM header
 vim.g.user = "ivan-der"

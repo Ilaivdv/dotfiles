@@ -13,6 +13,14 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.indentscope" },
 	{ src = "https://github.com/OXY2DEV/markview.nvim" },
 
+	-- Colorschemes
+	{ src = "https://github.com/folke/tokyonight.nvim"},
+	{ src = "https://github.com/catppuccin/nvim"},
+	{ src = "https://github.com/rebelot/kanagawa.nvim"},
+	{ src = "https://github.com/sainnhe/everforest"},
+	{ src = "https://github.com/shaunsingh/nord.nvim"},
+	{ src = "https://github.com/olivercederborg/poimandres.nvim"},
+
 	-- Utility
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = 'https://github.com/nvim-mini/mini.statusline',         version = 'stable' },
@@ -166,10 +174,3 @@ require("nvim-treesitter").setup({
 local cmp = require("blink.cmp")
 cmp.build():pwait()
 cmp.setup({ keymap = { preset = "enter" } })
-
--- 	"https://github.com/folke/tokyonight.nvim",
--- 	"https://github.com/catppuccin/nvim",
--- 	"https://github.com/rebelot/kanagawa.nvim",
--- 	"https://github.com/sainnhe/everforest",
--- 	"https://github.com/shaunsingh/nord.nvim",
--- 	"https://github.com/olivercederborg/poimandres.nvim",
