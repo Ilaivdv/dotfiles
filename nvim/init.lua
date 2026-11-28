@@ -1,14 +1,10 @@
 -- Global options
 vim.o.relativenumber = true
-vim.o.termguicolors = true
 vim.o.cursorline = true
 vim.o.signcolumn = "yes"
 vim.o.showmatch = true
 vim.o.number = true
 vim.o.wrap = false
-
--- Hide statusline for tmux
-vim.o.laststatus = 0
 
 vim.o.backspace = "indent,eol,start"
 vim.o.shiftwidth = 0
@@ -35,8 +31,15 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+-- Hide statusline for tmux
+vim.o.laststatus = 0
+
 require("plugins")
 require("keybinds")
+
+-- Colors
+vim.o.termguicolors = true
+vim.cmd("colorscheme catppuccin-nvim")
 
 -- For CODAM header
 vim.g.user = "ivan-der"
