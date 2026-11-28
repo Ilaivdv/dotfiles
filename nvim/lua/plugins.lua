@@ -11,12 +11,11 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.icons" },
 	{ src = "https://github.com/nvim-mini/mini.notify" },
 	{ src = "https://github.com/nvim-mini/mini.indentscope" },
-	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
-	{ src = "https://github.com/LmanTW/themify.nvim" },
 	{ src = "https://github.com/OXY2DEV/markview.nvim" },
 
 	-- Utility
 	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = 'https://github.com/nvim-mini/mini.statusline',         version = 'stable' },
 	{ src = "https://github.com/nvim-mini/mini.pick" },
 	{ src = "https://github.com/nvim-mini/mini.pairs" },
 	{ src = "https://github.com/nvim-mini/mini.diff" },
@@ -27,7 +26,7 @@ vim.pack.add({
 	{ src = "https://github.com/brenoprata10/nvim-highlight-colors" },
 	{ src = "https://github.com/brianhuster/live-preview.nvim" },
 	{ src = "https://github.com/christoomey/vim-tmux-navigator" },
-	{ src = "https://github.com/vimpostor/vim-tpipeline",        event = "VeryLazy" },
+	{ src = "https://github.com/vimpostor/vim-tpipeline",           event = "VeryLazy" },
 	{ src = "https://github.com/folke/flash.nvim" },
 	{ src = "https://github.com/Wansmer/treesj" },
 
@@ -38,7 +37,7 @@ vim.pack.add({
 -- Auto-resize splits
 vim.api.nvim_create_autocmd("VimResized", {
 	group = vim.api.nvim_create_augroup("UserConfig", {}),
-	callback = function ()
+	callback = function()
 		vim.cmd("tabdo wincmd =")
 	end,
 })
@@ -64,29 +63,37 @@ require("oil").setup({
 })
 require("treesj").setup()
 require("nvim-highlight-colors").setup({})
-require("lualine").setup({
-	options = {
-		icons_enabled = true,
-		theme = "auto",
-		component_separators = { left = "", right = "" },
-		section_separators = { left = "", right = "" },
-	},
-	sections = {
-		lualine_a = { "mode" },
-		lualine_b = { "branch", "diff" },
-		lualine_c = { { "filename", color = { bg = "" } } },
-		lualine_x = { { "diagnostics", color = { bg = "" } }, { "filetype", color = { bg = "" } } },
-		lualine_y = { "progress" },
-		lualine_z = { "location" },
-	}
-})
-
 
 -- Mini
 require("mini.icons").setup()
+require("mini.diff").setup()
+
+require("mini.statusline").setup({
+	function()
+		local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+		local git           = MiniStatusline.section_git({ trunc_width = 40 })
+		local diff          = MiniStatusline.section_diff({ trunc_width = 75 })
+		local diagnostics   = MiniStatusline.section_diagnostics({ trunc_width = 75 })
+		local lsp           = MiniStatusline.section_lsp({ trunc_width = 75 })
+		local filename      = MiniStatusline.section_filename({ trunc_width = 140 })
+		local fileinfo      = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+		local location      = MiniStatusline.section_location({ trunc_width = 75 })
+		local search        = MiniStatusline.section_searchcount({ trunc_width = 75 })
+
+		return MiniStatusline.combine_groups({
+			{ hl = mode_hl,                 strings = { mode } },
+			{ hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics, lsp } },
+			'%<', -- Mark general truncate point
+			{ hl = 'MiniStatuslineFilename', strings = { filename } },
+			'%=', -- End left alignment
+			{ hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
+			{ hl = mode_hl,                  strings = { search, location } },
+		})
+	end
+})
+
 require("mini.notify").setup({ lsp_progress = { enable = false } })
 require("mini.pairs").setup()
-require("mini.diff").setup()
 require("mini.surround").setup()
 require("mini.ai").setup()
 require("mini.comment").setup()
@@ -108,34 +115,17 @@ require("mini.pick").setup({
 local miniclue = require("mini.clue")
 miniclue.setup({
 	triggers = {
-		-- Leader triggers
 		{ mode = { "n", "x" }, keys = "<Leader>" },
-
-		-- `[` and `]` keys
 		{ mode = "n",          keys = "[" },
 		{ mode = "n",          keys = "]" },
-
-		-- Built-in completion
 		{ mode = "i",          keys = "<C-x>" },
-
-		-- `g` key
 		{ mode = { "n", "x" }, keys = "g" },
-
-		-- Marks
 		{ mode = { "n", "x" }, keys = "'" },
 		{ mode = { "n", "x" }, keys = "`" },
-
-		-- Registers
 		{ mode = { "n", "x" }, keys = '"' },
 		{ mode = { "i", "c" }, keys = "<C-r>" },
-
-		-- Window commands
 		{ mode = "n",          keys = "<C-w>" },
-
-		-- `z` key
 		{ mode = { "n", "x" }, keys = "z" },
-
-		-- `s` key
 		{ mode = { "n", "x" }, keys = "s" },
 	},
 	clues = {
@@ -148,10 +138,7 @@ miniclue.setup({
 		miniclue.gen_clues.windows(),
 		miniclue.gen_clues.z(),
 	},
-
-	window = {
-		delay = 250
-	}
+	window = { delay = 250 }
 })
 
 require("mini.indentscope").setup({
@@ -180,11 +167,9 @@ local cmp = require("blink.cmp")
 cmp.build():pwait()
 cmp.setup({ keymap = { preset = "enter" } })
 
-require("themify").setup({
-	"https://github.com/folke/tokyonight.nvim",
-	"https://github.com/catppuccin/nvim",
-	"https://github.com/rebelot/kanagawa.nvim",
-	"https://github.com/sainnhe/everforest",
-	"https://github.com/shaunsingh/nord.nvim",
-	"https://github.com/olivercederborg/poimandres.nvim",
-})
+-- 	"https://github.com/folke/tokyonight.nvim",
+-- 	"https://github.com/catppuccin/nvim",
+-- 	"https://github.com/rebelot/kanagawa.nvim",
+-- 	"https://github.com/sainnhe/everforest",
+-- 	"https://github.com/shaunsingh/nord.nvim",
+-- 	"https://github.com/olivercederborg/poimandres.nvim",
