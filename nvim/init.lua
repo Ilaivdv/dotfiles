@@ -40,7 +40,11 @@ require("keybinds")
 -- Colors
 vim.o.termguicolors = true
 vim.o.background = "dark"
-vim.cmd("colorscheme catppuccin-nvim")
+vim.cmd("colorscheme vague")
+
+-- Set folding in Git related filetypes (used for mini.git)
+local diff_folds = "Foldmethod=expr Foldexpr=v:lua.Minigit.diff_foldexpr() foldlevel=0"
+vim.cmd("au FileType git,diff setlocal " .. diff_folds)
 
 -- For CODAM header
 vim.g.user = "ivan-der"
