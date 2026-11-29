@@ -43,7 +43,7 @@ vim.o.background = "dark"
 vim.cmd("colorscheme vague")
 
 -- Set folding in Git related filetypes (used for mini.git)
-local diff_folds = "Foldmethod=expr Foldexpr=v:lua.Minigit.diff_foldexpr() foldlevel=0"
+local diff_folds = "foldmethod=expr foldexpr=v:lua.MiniGit.diff_foldexpr() foldlevel=0"
 vim.cmd("au FileType git,diff setlocal " .. diff_folds)
 
 -- For CODAM header
