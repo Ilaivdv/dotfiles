@@ -27,6 +27,7 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.pick" },
 	{ src = "https://github.com/nvim-mini/mini.pairs" },
 	{ src = "https://github.com/nvim-mini/mini.diff" },
+	{ src = "https://github.com/nvim-mini/mini-git" },
 	{ src = "https://github.com/nvim-mini/mini.surround" },
 	{ src = "https://github.com/nvim-mini/mini.ai" },
 	{ src = "https://github.com/nvim-mini/mini.comment" },
@@ -75,6 +76,7 @@ require("nvim-highlight-colors").setup({})
 -- Mini
 require("mini.icons").setup()
 require("mini.diff").setup()
+require("mini.git").setup()
 
 require("mini.statusline").setup({
 	function()
