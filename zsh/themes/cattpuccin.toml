@@ -46,7 +46,7 @@ overflow = "hidden"
 type = "executiontime"
 style = "plain"
 foreground = "blue"
-background = "#313244"
+background = "black"
 template = " {{ .FormattedMs }} "
 
 # Left bottom prompt
@@ -57,7 +57,7 @@ type = "prompt"
 
 [[blocks.segments]]
 style = "plain"
-foreground = "black"
+foreground = "gray"
 foreground_templates = [ "{{ if gt .Code 0 }}red{{ end }}" ]
 template = " <b></b>"
 type = "text"
