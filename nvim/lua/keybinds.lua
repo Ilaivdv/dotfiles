@@ -49,3 +49,6 @@ map("n", "<leader>fg", ":Pick grep_live<CR>", { desc = "Open mini picker live gr
 map("n", "<leader>fb", ":Pick buffers<CR>", { desc = "Open mini picker buffers" })
 map("n", "<leader>fe", ":Oil<CR>", { desc = "Open oil file editor" })
 map("n", "<leader>d", require("mini.diff").toggle_overlay, { desc = "Show git diffs" })
+
+local rhs = '<Cmd>lua MiniGit.show_at_cursor()<CR>'
+vim.keymap.set({ 'n', 'x' }, '<Leader>gs', rhs, { desc = 'Show at cursor' })
