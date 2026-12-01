@@ -30,22 +30,20 @@ COLORSCHEMES = {
             },
         }
 
-NVIM_PATH = f"{os.environ["DOTFILES"]}/nvim/init.lua"
-GHOSTTY_PATH = f"{os.environ["DOTFILES"]}/ghostty/config.ghostty"
+NVIM_PATH = f"{os.environ['DOTFILES']}/nvim/init.lua"
+GHOSTTY_PATH = f"{os.environ['DOTFILES']}/ghostty/config.ghostty"
 
 
 def change_colorscheme(args: Namespace) -> None:
     subprocess.call([
         "sed",
         "-i",
-        rf"s/vim.cmd(\"colorscheme.*\")/vim.cmd(\"colorscheme {
-        COLORSCHEMES[args.colorscheme]["nvim"]}\")/",
-        NVIM_PATH,
+        rf"s/vim.cmd(\"colorscheme.*\")/vim.cmd(\"colorscheme {COLORSCHEMES[args.colorscheme]['nvim']}\")/", NVIM_PATH,
     ])
     subprocess.call([
         "sed",
         "-i",
-        rf"s/theme = .*/theme = {COLORSCHEMES[args.colorscheme]["ghostty"]}/",
+        rf"s/theme = .*/theme = {COLORSCHEMES[args.colorscheme]['ghostty']}/",
         GHOSTTY_PATH,
     ])
     subprocess.call([
