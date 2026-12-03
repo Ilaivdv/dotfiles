@@ -19,7 +19,7 @@ vim.o.hlsearch = false
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
-vim.o.winborder = "solid"
+vim.o.winborder = "rounded"
 vim.o.cmdheight = 0
 vim.o.swapfile = false
 vim.o.autoread = true
@@ -39,7 +39,12 @@ require("keybinds")
 
 -- Colors
 vim.o.termguicolors = true
-vim.cmd("colorscheme catppuccin-nvim")
+vim.o.background = "dark"
+vim.cmd("colorscheme vague")
+
+-- Set folding in Git related filetypes (used for mini.git)
+local diff_folds = "foldmethod=expr foldexpr=v:lua.MiniGit.diff_foldexpr() foldlevel=0"
+vim.cmd("au FileType git,diff setlocal " .. diff_folds)
 
 -- For CODAM header
 vim.g.user = "ivan-der"

@@ -1,8 +1,10 @@
 # Options
-plugins=(git copypath copyfile copybuffer tmux vi-mode)
+export PATH="$HOME/bin:$PATH"
+export DOTFILES="$HOME/dotfiles"
 
 # Source plugins and omz
-export PATH="$HOME/bin:$PATH"
+plugins=(git copypath copyfile copybuffer tmux vi-mode)
+
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_TMUX_AUTOSTART=true
 export ZSH_TMUX_AUTOCONNECT=true
