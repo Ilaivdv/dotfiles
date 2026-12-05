@@ -4,7 +4,7 @@ set_line_limit(80)
 
 vim.lsp.config("clang", {
 	cmd = { "clangd", "--header-insertion=never" },
-	filetype = { "c", "h" },
+	filetypes = { "c", "h", "cpp", "hpp" },
 	root_markers = { ".clangd", "compile_commands.json" },
 })
 
