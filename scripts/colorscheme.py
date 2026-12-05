@@ -32,6 +32,10 @@ COLORSCHEMES = {
             "nvim": "vague",
             "ghostty": "Vague"
             },
+        "rose-pine": {
+            "nvim": "rose-pine-moon",
+            "ghostty": "Rose Pine Moon"
+            },
         }
 
 NVIM_PATH = f"{os.environ['DOTFILES']}/nvim/init.lua"

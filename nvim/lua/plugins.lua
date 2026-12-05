@@ -21,6 +21,7 @@ vim.pack.add({
 	{ src = "https://github.com/ellisonleao/gruvbox.nvim"},
 	{ src = "https://github.com/sainnhe/gruvbox-material"},
 	{ src = "https://github.com/vague-theme/vague.nvim"},
+	{ src = "https://github.com/rose-pine/neovim"},
 
 	-- Utility
 	{ src = "https://github.com/stevearc/oil.nvim" },
