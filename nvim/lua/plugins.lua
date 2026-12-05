@@ -38,6 +38,7 @@ vim.pack.add({
 	{ src = "https://github.com/vimpostor/vim-tpipeline",           event = "VeryLazy" },
 	{ src = "https://github.com/folke/flash.nvim" },
 	{ src = "https://github.com/Wansmer/treesj" },
+	{ src = "https://github.com/mrcjkb/rustaceanvim" },
 
 	-- Extra
 	{ src = "https://github.com/Diogo-ss/42-header.nvim" },
@@ -164,7 +165,13 @@ require("nvim-treesitter").setup({
 	main = "nvim-treesitter.configs",
 	branch = "master",
 	opts = {
-		ensure_installed = { "bash", "markdown", "markdown_inline" },
+		ensure_installed = {
+			"bash",
+			"markdown",
+			"markdown_inline",
+			"python",
+			"rust",
+		},
 		auto_install = true,
 		highlight = {
 			enable = true,
