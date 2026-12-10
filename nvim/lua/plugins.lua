@@ -19,7 +19,9 @@ vim.pack.add({
 	{ src = "https://github.com/rebelot/kanagawa.nvim"},
 	{ src = "https://github.com/shaunsingh/nord.nvim"},
 	{ src = "https://github.com/ellisonleao/gruvbox.nvim"},
+	{ src = "https://github.com/sainnhe/gruvbox-material"},
 	{ src = "https://github.com/vague-theme/vague.nvim"},
+	{ src = "https://github.com/rose-pine/neovim"},
 
 	-- Utility
 	{ src = "https://github.com/stevearc/oil.nvim" },
@@ -38,6 +40,7 @@ vim.pack.add({
 	{ src = "https://github.com/vimpostor/vim-tpipeline",           event = "VeryLazy" },
 	{ src = "https://github.com/folke/flash.nvim" },
 	{ src = "https://github.com/Wansmer/treesj" },
+	{ src = "https://github.com/mrcjkb/rustaceanvim" },
 
 	-- Extra
 	{ src = "https://github.com/Diogo-ss/42-header.nvim" },
@@ -164,7 +167,13 @@ require("nvim-treesitter").setup({
 	main = "nvim-treesitter.configs",
 	branch = "master",
 	opts = {
-		ensure_installed = { "bash", "markdown", "markdown_inline" },
+		ensure_installed = {
+			"bash",
+			"markdown",
+			"markdown_inline",
+			"python",
+			"rust",
+		},
 		auto_install = true,
 		highlight = {
 			enable = true,

@@ -24,9 +24,17 @@ COLORSCHEMES = {
             "nvim": "gruvbox",
             "ghostty": "Gruvbox Dark"
             },
+        "gruvbox-material": {
+            "nvim": "gruvbox-material",
+            "ghostty": "Gruvbox Material Dark"
+            },
         "vague": {
             "nvim": "vague",
             "ghostty": "Vague"
+            },
+        "rose-pine": {
+            "nvim": "rose-pine-moon",
+            "ghostty": "Rose Pine Moon"
             },
         }
 
