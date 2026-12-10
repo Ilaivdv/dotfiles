@@ -15,7 +15,7 @@ vim.o.scrolloff = 10
 vim.o.sidescrolloff = 8
 
 vim.o.selection = "inclusive"
-vim.o.hlsearch = false
+vim.o.hlsearch = true
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
