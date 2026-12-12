@@ -14,14 +14,14 @@ vim.pack.add({
 	{ src = "https://github.com/OXY2DEV/markview.nvim" },
 
 	-- Colorschemes
-	{ src = "https://github.com/catppuccin/nvim"},
-	{ src = "https://github.com/folke/tokyonight.nvim"},
-	{ src = "https://github.com/rebelot/kanagawa.nvim"},
-	{ src = "https://github.com/shaunsingh/nord.nvim"},
-	{ src = "https://github.com/ellisonleao/gruvbox.nvim"},
-	{ src = "https://github.com/sainnhe/gruvbox-material"},
-	{ src = "https://github.com/vague-theme/vague.nvim"},
-	{ src = "https://github.com/rose-pine/neovim"},
+	{ src = "https://github.com/catppuccin/nvim" },
+	{ src = "https://github.com/folke/tokyonight.nvim" },
+	{ src = "https://github.com/rebelot/kanagawa.nvim" },
+	{ src = "https://github.com/shaunsingh/nord.nvim" },
+	{ src = "https://github.com/ellisonleao/gruvbox.nvim" },
+	{ src = "https://github.com/sainnhe/gruvbox-material" },
+	{ src = "https://github.com/vague-theme/vague.nvim" },
+	{ src = "https://github.com/rose-pine/neovim" },
 
 	-- Utility
 	{ src = "https://github.com/stevearc/oil.nvim" },
@@ -44,6 +44,19 @@ vim.pack.add({
 
 	-- Extra
 	{ src = "https://github.com/Diogo-ss/42-header.nvim" },
+})
+
+-- Autosave and load view (folds) of current buffer
+vim.api.nvim_create_autocmd({ "BufWinLeave" }, {
+	pattern = { "*.*" },
+	desc = "save view (folds), when closing file",
+	command = "mkview",
+})
+
+vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
+	pattern = { "*.*" },
+	desc = "load view (folds), when opening file",
+	command = "silent! loadview"
 })
 
 -- Auto-resize splits
