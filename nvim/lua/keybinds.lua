@@ -25,6 +25,9 @@ map("n", "<leader>cwd", ":cd %:p:h<CR>", { desc = "Change working directory to c
 map("n", "zk", function() require("flash").jump() end, { desc = "Flash jump" })
 map("n", "Zk", function() require("flash").treesitter() end, { desc = "Flash treesitter" })
 
+-- Navigation: Quicker folding
+map("n", "<CR>", "za", { desc = "Toggle fold" })
+
 -- Navigation: Stay in visual mode after indent
 map("v", "<", "<gv")
 map("v", ">", ">gv")
