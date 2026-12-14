@@ -29,10 +29,6 @@ map("n", "Zk", function() require("flash").treesitter() end, { desc = "Flash tre
 map("v", "<", "<gv")
 map("v", ">", ">gv")
 
--- Navigation: Center window with scroll
-map("n", "<C-k>", "kzz")
-map("n", "<C-j>", "jzz")
-
 -- Navigation: Tmux panes and nvim windows
 vim.g.tmux_navigator_no_mappings = 1
 
